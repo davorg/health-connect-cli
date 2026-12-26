@@ -7,7 +7,8 @@ dir="$HOME/.local/share/health-connect"
 mkdir -p "$dir"
 cd "$dir"
 
-rclone copyto 'gdrive:Health Connect (2).zip' health.zip
+source="${HEALTH_CONNECT_SOURCE:-gdrive:Health Connect.zip}"
+rclone copyto "$source" health.zip
 
 if [[ ! -f health.db || health.zip -nt health.db ]]; then
     unzip -p health.zip health_connect_export.db > health.db.tmp

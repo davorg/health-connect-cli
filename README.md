@@ -10,8 +10,13 @@ and extracts its SQLite database.
    Choose Google Drive and wait for the first backup.
 2. Install Bash, [rclone](https://rclone.org/drive/), `unzip` and `sqlite3`.
    Run `rclone config` to set up a Google Drive remote.
-3. Edit `bin/sync-health-connect` to match your remote and backup path.
-   The script assumes `gdrive:Health Connect (2).zip`.
+3. The default backup is `gdrive:Health Connect.zip` in the root of Google Drive.
+   For a different remote, folder or filename, set `HEALTH_CONNECT_SOURCE`
+   in your shell or crontab. For example, if the backup is in a folder:
+
+   ```sh
+   export HEALTH_CONNECT_SOURCE="gdrive:Health Connect/Health Connect.zip"
+   ```
 
 From the repository root, run the sync and list the available tables:
 
